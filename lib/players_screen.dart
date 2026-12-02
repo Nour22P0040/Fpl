@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'animated_favorite_icon.dart';
 import 'calibration_store.dart';
 import 'db_helper.dart';
 import 'player.dart';
@@ -423,14 +424,9 @@ class _PlayersScreenState extends State<PlayersScreen> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(
-                        icon: Icon(
-                          isFavorite ? Icons.favorite : Icons.favorite_border,
-                          color: isFavorite ? Colors.red : Colors.grey,
-                        ),
-                        tooltip: isFavorite
-                            ? 'Remove from favorites'
-                            : 'Add to favorites',
+                      AnimatedFavoriteIcon(
+                        key: ValueKey(p.id),
+                        isFavorite: isFavorite,
                         onPressed: () => viewModel.toggleFavorite(p.id),
                       ),
                       IconButton(

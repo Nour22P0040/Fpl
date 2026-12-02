@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'animated_favorite_icon.dart';
 import 'player.dart';
 import 'players_screen.dart' show PlayerAvatar, playerPhotoUrls, fplPurple, fplGreen;
 import 'players_view_model.dart';
@@ -104,9 +105,9 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 fontWeight: FontWeight.w500,
               ),
             ),
-            trailing: IconButton(
-              icon: const Icon(Icons.favorite, color: Colors.red),
-              tooltip: 'Remove from favorites',
+            trailing: AnimatedFavoriteIcon(
+              isFavorite: true,
+              heartbeat: true,
               onPressed: () => viewModel.toggleFavorite(p.id),
             ),
           ),
